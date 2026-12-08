@@ -54,7 +54,7 @@ function Privacy() {
 
 function Terms() {
   return <>
-    <section><h2>O que é oferecido</h2><p>O Muse Lucrativo é um guia digital em PDF acompanhado de cinco materiais complementares. O pagamento é único, no valor de {site.priceLabel}. O acesso será liberado pela Kiwify depois da confirmação do pagamento.</p></section>
+    <section><h2>O que é oferecido</h2><p>O Muse Lucrativo é um guia digital em PDF sobre como usar o Muse como assistente pessoal. O pagamento é único, no valor de {site.priceLabel}. A Kiwify libera o acesso ao guia depois da confirmação do pagamento.</p></section>
     <section><h2>Independência e disponibilidade do Muse</h2><p>{site.disclaimer} A Meta define a disponibilidade, os recursos do Muse e as condições de uso do agente.</p></section>
     <section><h2>Cancelamento e suporte</h2><p>Consulte a <Link href="/reembolso">Política de Reembolso</Link> para conhecer o prazo e o procedimento aplicável.</p><Contact /></section>
   </>

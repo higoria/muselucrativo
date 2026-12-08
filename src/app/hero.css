@@ -54,7 +54,7 @@
   white-space: nowrap;
 }
 .hero-eyebrow svg { width: 1.05em; height: 1.05em; fill: currentColor; stroke-width: 1.3; }
-.hero h1 { margin: 0; font-size: clamp(2.8rem, 4.38vw, 5.08rem); font-weight: 850; line-height: 1.025; letter-spacing: -.063em; }
+.hero h1 { margin: 0; font-size: clamp(2.8rem, 4.38vw, 5.08rem); font-weight: 850; line-height: 1.025; letter-spacing: -.063em; text-wrap: balance; }
 .hero h1 em { font-style: normal; color: var(--blue); background: linear-gradient(110deg, #1340ee 0%, #5634ed 38%, #1243fa 70%, #0f34e9); background-clip: text; -webkit-text-fill-color: transparent; }
 .hero-underline { width: clamp(108px, 10.5vw, 195px); height: auto; margin: .14em 0 clamp(8px, .65vw, 13px); }
 .hero-description { max-width: 42ch; color: #3c4055; font-size: clamp(1rem, 1.33vw, 1.48rem); line-height: 1.45; letter-spacing: -.02em; }
@@ -106,16 +106,14 @@
 .mascot-card-content i:last-child { width: 63%; }
 .mascot-card-icon { width: clamp(25px, 3.1vw, 54px); aspect-ratio: 1; display: grid; place-items: center; color: #fff; border-radius: 24%; }
 .mascot-card-icon svg { width: 71%; height: 71%; stroke-width: 2.35; }
-.mascot-card-instagram { --tilt: -8deg; top: 15%; left: 9%; }
-.mascot-card-instagram .mascot-card-icon { background: radial-gradient(circle at 27% 87%, #ffd15c, #f64358 38%, #bc36c0 62%, #6047eb 88%); box-shadow: 0 5px 12px #e7429b42; }
-.mascot-card-prospecting { --tilt: 14deg; top: 8%; right: 5.5%; animation-delay: -1.9s; }
-.mascot-card-prospecting .mascot-card-icon { color: #9142e8; background: #f1ddff; box-shadow: 0 5px 13px #ac52f03d; }
-.mascot-card-productivity { --tilt: 8deg; top: 49%; left: 5.5%; animation-delay: -3.1s; }
-.mascot-card-productivity .mascot-card-icon { color: #1477d1; background: #dcefff; box-shadow: 0 5px 13px #5596e231; }
-.mascot-card-productivity .mascot-card-icon svg { stroke-width: 3.6; }
-.mascot-card-automation { --tilt: -8deg; top: 57%; right: 5.1%; animation-delay: -4.2s; }
-.mascot-card-automation .mascot-card-icon { color: #a65d00; background: #fff0bf; box-shadow: 0 5px 13px #deaa4d38; }
-.mascot-card-automation .mascot-card-icon svg { fill: #ffbf37; stroke: #df900d; }
+.mascot-card-shopping { --tilt: -8deg; top: 15%; left: 9%; }
+.mascot-card-shopping .mascot-card-icon { color: #a02b65; background: #ffe0ef; box-shadow: 0 5px 12px #e7429b32; }
+.mascot-card-travel { --tilt: 14deg; top: 8%; right: 5.5%; animation-delay: -1.9s; }
+.mascot-card-travel .mascot-card-icon { color: #9142e8; background: #f1ddff; box-shadow: 0 5px 13px #ac52f03d; }
+.mascot-card-routine { --tilt: 8deg; top: 49%; left: 5.5%; animation-delay: -3.1s; }
+.mascot-card-routine .mascot-card-icon { color: #1477d1; background: #dcefff; box-shadow: 0 5px 13px #5596e231; }
+.mascot-card-study { --tilt: -8deg; top: 57%; right: 5.1%; animation-delay: -4.2s; }
+.mascot-card-study .mascot-card-icon { color: #a65d00; background: #fff0bf; box-shadow: 0 5px 13px #deaa4d38; }
 
 @keyframes card-float { 50% { transform: translateY(-6px) rotate(var(--tilt)); } }
 [data-motion-lite] .mascot-card { animation: none; }
@@ -124,9 +122,9 @@
   .hero-layout { min-height: clamp(515px, 49vw, 615px); }
   .hero h1 { font-size: clamp(2.6rem, 4.35vw, 4.1rem); }
   .mascot-card { width: 28%; }
-  .mascot-card-instagram { left: 6%; }
-  .mascot-card-productivity { left: 3.7%; }
-  .mascot-card-prospecting, .mascot-card-automation { right: 3%; }
+  .mascot-card-shopping { left: 6%; }
+  .mascot-card-routine { left: 3.7%; }
+  .mascot-card-travel, .mascot-card-study { right: 3%; }
 }
 @media (max-width: 950px) {
   .hero-layout { min-height: 500px; grid-template-columns: 53.6% 46.4%; }
@@ -137,10 +135,10 @@
   .mascot-card { width: 31%; padding: 8px; gap: 6px; }
   .mascot-card-content strong { font-size: .79rem; }
   .mascot-image { inset: 9% 7% 13% 10%; }
-  .mascot-card-instagram { top: 23%; left: 6%; }
-  .mascot-card-prospecting { top: 16%; right: 3%; }
-  .mascot-card-productivity { top: 51%; left: 3%; }
-  .mascot-card-automation { top: 59%; right: 0; }
+  .mascot-card-shopping { top: 23%; left: 6%; }
+  .mascot-card-travel { top: 16%; right: 3%; }
+  .mascot-card-routine { top: 51%; left: 3%; }
+  .mascot-card-study { top: 59%; right: 0; }
 }
 @media (max-width: 740px) {
   .hero { background: radial-gradient(ellipse at 45% 63%, #ebdefb, transparent 61%), linear-gradient(#fbf8ff, #f9f1f7); }
@@ -149,7 +147,7 @@
   .hero-layout { display: flex; flex-direction: column; min-height: 0; }
   .hero-copy { order: -1; width: min(100%, 560px); margin: 0; padding: clamp(34px, 7vw, 52px) var(--gutter) 4px; text-align: center; }
   .hero-eyebrow { margin-bottom: 15px; }
-  .hero h1 { font-size: clamp(2.37rem, 7.6vw, 3.85rem); text-wrap: balance; }
+  .hero h1 { font-size: clamp(2.37rem, 7.6vw, 3.85rem); }
   .hero-title-break { display: none; }
   .hero-underline { width: clamp(95px, 24vw, 149px); margin: 3px auto 7px; }
   .hero-description { margin: 0 auto; max-width: 38ch; font-size: clamp(1rem, 2.8vw, 1.24rem); }
@@ -162,10 +160,10 @@
   .mascot-card { animation: none; width: 31%; min-height: 14%; }
   .mascot-card-content strong { font-size: clamp(.62rem, 2.25vw, .98rem); }
   .mascot-card-icon { width: clamp(19px, 5.65vw, 36px); }
-  .mascot-card-instagram { top: 17%; left: 7%; }
-  .mascot-card-prospecting { top: 12%; right: 5%; }
-  .mascot-card-productivity { top: 55%; left: 5%; }
-  .mascot-card-automation { top: 63%; right: 5%; }
+  .mascot-card-shopping { top: 17%; left: 7%; }
+  .mascot-card-travel { top: 12%; right: 5%; }
+  .mascot-card-routine { top: 55%; left: 5%; }
+  .mascot-card-study { top: 63%; right: 5%; }
   .mascot-shadow { top: 86%; }
 }
 @media (max-width: 355px) {

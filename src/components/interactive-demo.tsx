@@ -75,9 +75,9 @@ export function InteractiveDemo() {
     <section className="section shell demo-section" id="demonstracao" ref={panel} aria-labelledby="demo-heading">
       <div className="demo-copy" data-reveal>
         <p className="eyebrow"><Terminal size={15} /> Na prática</p>
-        <h2 id="demo-heading">Um comando. <em>Um plano de ação.</em></h2>
-        <p>Escolha uma tarefa para ver um exemplo de comando e as etapas em que o agente pode ajudar.</p>
-        <a className="text-link" href="#oferta">Ver o pacote completo <ArrowRight size={17} aria-hidden="true" /></a>
+        <h2 id="demo-heading">Veja o que pedir <em>e o que o Muse pode entregar.</em></h2>
+        <p>Abra uma das abas para ver o pedido, as etapas que o agente pode seguir e a entrega que você deve revisar.</p>
+        <a className="text-link" href="#materiais">Ver o que vem no guia <ArrowRight size={17} aria-hidden="true" /></a>
       </div>
       <div className="demo-console">
         <div className="console-top"><span className="console-brand"><MuseMark /> Simulador de tarefas</span><span className="console-indicator"><i /> Demonstração ilustrativa</span></div>
@@ -118,6 +118,10 @@ export function InteractiveDemo() {
                   </li>
                 ))}
               </ol>
+              <div className="demo-deliverable">
+                <strong>Entrega esperada</strong>
+                <p>{demo.deliverable}</p>
+              </div>
               <div className="demo-progress" role="progressbar" aria-label="Progresso da simulação" aria-valuenow={steps} aria-valuemin={0} aria-valuemax={demo.steps.length}><span style={{ width: `${steps / demo.steps.length * 100}%` }} /></div>
               <div className="demo-bottom">
                 <span role="status">{finished ? 'Simulação concluída' : 'Preparando a tarefa...'}</span>

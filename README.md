@@ -30,7 +30,7 @@ Conecte o repositório a um host com suporte a Next.js e configure as variáveis
 | Variável | Valor esperado |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL HTTPS do domínio público, usada em canonical, Open Graph, robots e sitemap |
-| `NEXT_PUBLIC_CHECKOUT_URL` | URL HTTPS do checkout real da oferta de R$ 27,90 na Kiwify |
+| `NEXT_PUBLIC_CHECKOUT_URL` | URL HTTPS do checkout real da oferta de R$ 19,90 na Kiwify |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | E-mail oficial de atendimento |
 | `NEXT_PUBLIC_SELLER_NAME` | Nome do responsável comercial |
 | `NEXT_PUBLIC_SELLER_DOCUMENT` | Identificação comercial pública aplicável |
@@ -43,10 +43,8 @@ Sem checkout, os CTAs exibem a pendência na oferta. A página pede que os mecan
 
 ## Kiwify
 
-1. Cadastre **Muse Lucrativo** como produto digital de pagamento único por **R$ 27,90**. Vincule a entrega do guia em PDF e dos cinco materiais, configure o contato de atendimento e cadastre a URL desta landing page no produto. Copie o link da oferta para `NEXT_PUBLIC_CHECKOUT_URL`.
+1. Cadastre **Muse Lucrativo** como produto digital de pagamento único por **R$ 19,90**. Vincule a entrega do guia em PDF sobre o uso pessoal do Muse, configure o contato de atendimento e cadastre a URL desta landing page no produto. Copie o link da oferta para `NEXT_PUBLIC_CHECKOUT_URL`.
 2. A página encaminha `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` da visita no momento da compra. Os demais parâmetros já existentes no checkout são preservados. [Parâmetros aceitos pela Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-passar-parametros-de-rastreamento-na-url-do-checkout-src-utm-tags-entre-outros-1spiptc/)
-3. Se for ativar adicionais, cadastre **300 Prompts Avançados — R$ 9,90** e **Kit de Scripts Comerciais — R$ 14,90** como produtos separados. No produto principal, use **Editar produto → Configurações → Order bump** para associar cada oferta e verifique a entrega de cada item. [Order bumps na Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-funcionam-os-order-bumps-1bb22bl/)
-4. Para o upsell, cadastre **Minicurso Prático Muse Lucrativo — R$ 47,90** separadamente e configure a oferta pós-compra no gerador de upsell do produto principal. Confira o fluxo de aceitação, recusa, confirmação e entrega na plataforma. [Upsell na Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-configurar-upsell-de-1-clique-12ei26e/)
 
 ## Medição e conversões
 
@@ -66,6 +64,6 @@ Use contêiner GTM **ou** configuração direta de GA4 e Pixel. Com `NEXT_PUBLIC
 
 A landing mede a intenção de iniciar o checkout quando o link estiver configurado. Se a Kiwify já enviar `InitiateCheckout` ao mesmo Pixel, use apenas um deles na configuração de produção. Vincule `Purchase` à confirmação de pagamento da Kiwify ou de uma integração autorizada. Em uma integração própria, valide o estado do pedido no servidor e use o ID do pedido na deduplicação. [Pixel da Meta na Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-configurar-o-pixel-do-facebook-1rb2xtr/)
 
-A oferta e a identificação comercial ficam em `src/lib/site.ts`. Estratégias, materiais, FAQ e exemplos de comandos ficam em `src/lib/content.ts`. As capas e protótipos são representações ilustrativas. Os PDFs comerciais são fornecidos e entregues pelo responsável da oferta.
+A oferta e a identificação comercial ficam em `src/lib/site.ts`. Os tópicos do guia, o FAQ e os exemplos de comandos ficam em `src/lib/content.ts`. A capa e a prévia são ilustrativas. O responsável pela oferta fornece o PDF e configura a entrega na Kiwify.
 
 O contexto do lançamento usa o [anúncio da Meta de 3 de dezembro de 2026](https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/). O prazo legal é descrito com base no [art. 49 do Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49).

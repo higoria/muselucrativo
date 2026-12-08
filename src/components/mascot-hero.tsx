@@ -1,16 +1,16 @@
 import Image from 'next/image'
-import { Camera, ChartNoAxesColumnIncreasing, Target, Zap } from 'lucide-react'
+import { BookOpen, CalendarDays, Plane, ShoppingBasket } from 'lucide-react'
 
 const cards = [
-  { label: 'Instagram', icon: Camera, className: 'instagram' },
-  { label: 'Prospecção', icon: Target, className: 'prospecting' },
-  { label: 'Produtividade', icon: ChartNoAxesColumnIncreasing, className: 'productivity' },
-  { label: 'Automação', icon: Zap, className: 'automation' },
+  { label: 'Compras', icon: ShoppingBasket, className: 'shopping' },
+  { label: 'Viagens', icon: Plane, className: 'travel' },
+  { label: 'Rotina', icon: CalendarDays, className: 'routine' },
+  { label: 'Estudos', icon: BookOpen, className: 'study' },
 ]
 
 export function MascotHero() {
   return (
-    <figure className="mascot-stage" data-orbit aria-label="Mascote do Muse Lucrativo acenando, cercado por cartões de Instagram, prospecção, produtividade e automação">
+    <figure className="mascot-stage" data-orbit aria-label="Mascote do Muse Lucrativo acenando entre cartões de compras, viagens, rotina e estudos">
       <div className="mascot-halo" aria-hidden="true" />
       <div className="mascot-shadow" aria-hidden="true" />
       <div className="mascot-scene" aria-hidden="true">

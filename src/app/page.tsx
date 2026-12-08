@@ -1,7 +1,7 @@
 import { Header, MobileStickyCTA } from '@/components/client-controls'
 import { InteractiveDemo } from '@/components/interactive-demo'
 import {
-  BonusShowcase, FAQ, FinalCTA, Footer, Hero, Opportunity, Pricing, StrategiesBentoGrid, ThreePillars,
+  FAQ, FinalCTA, Footer, Hero, Opportunity, Pricing, StrategiesBentoGrid, ThreePillars,
 } from '@/components/landing'
 import { SiteEffects } from '@/components/site-effects'
 import { isLaunchReady, site } from '@/lib/site'
@@ -37,7 +37,6 @@ export default function Home() {
         <InteractiveDemo />
         <StrategiesBentoGrid />
         <Pricing />
-        <BonusShowcase />
         <FAQ />
         <FinalCTA />
       </main>

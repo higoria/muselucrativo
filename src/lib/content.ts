@@ -1,73 +1,72 @@
 import {
-  AudioLines, BriefcaseBusiness, Camera, Crosshair, Layers3, Megaphone,
-  MessageCircle, Radar, Search, Workflow,
+  BookOpen, CalendarDays, ClipboardList, ListChecks, MessageCircle,
+  Plane, Search, ShoppingBasket, ShoppingCart, Sparkles,
 } from 'lucide-react'
+import { site } from './site'
 
-export const basic = [
-  'Prompts improvisados',
-  'Respostas genéricas',
-  'Pautas que ficam no rascunho',
-  'Pesquisas que tomam a tarde',
+export const routineTasks = [
+  'Organize seus compromissos da semana',
+  'Divida tarefas grandes em pequenos passos',
+  'Monte um plano de estudos',
+  'Rascunhe mensagens do dia a dia',
 ]
 
-export const strategic = [
-  'Pesquisar potenciais clientes',
-  'Personalizar abordagens',
-  'Planejar conteúdo de 30 dias',
-  'Identificar tendências de mercado',
-  'Organizar tarefas por prioridade',
+export const planningTasks = [
+  'Planeje refeições e listas de compras',
+  'Compare preços e condições',
+  'Monte um roteiro de viagem',
+  'Escolha um programa para o fim de semana',
 ]
 
 export const pillars = [
-  { verb: 'Crescer', art: 'growth', description: 'Transforme ideias soltas em um calendário de Reels, legendas e pautas para o Instagram.' },
-  { verb: 'Vender', art: 'radar', description: 'Pesquise contatos e prepare uma mensagem personalizada para cada oportunidade.' },
-  { verb: 'Automatizar', art: 'flow', description: 'Encaixe pesquisa, organização e planejamento na sua rotina com comandos reutilizáveis.' },
+  { verb: 'Organize sua rotina', art: 'flow', description: 'Passe ao Muse seus compromissos e tarefas. Peça um plano para a semana com prioridades e espaço para imprevistos.' },
+  { verb: 'Faça escolhas com calma', art: 'radar', description: 'Diga o que procura e quanto pode gastar. Peça uma comparação lado a lado antes de escolher o que comprar.' },
+  { verb: 'Planeje seus próximos dias', art: 'growth', description: 'Descreva seus horários e preferências para rascunhar um cardápio, um roteiro de viagem ou um plano de estudos.' },
 ] as const
 
 export const strategies = [
-  { title: 'Instagram Growth', icon: Camera, art: 'growth', description: 'Revise seu perfil e planeje Reels, legendas e pautas para os próximos 30 dias.' },
-  { title: 'Máquina de Prospecção', icon: Crosshair, art: 'radar', description: 'Encontre empresas, priorize contatos e prepare abordagens que façam sentido para cada cliente.' },
-  { title: 'Inteligência de Mercado', icon: Radar, art: 'signal', description: 'Compare concorrentes, investigue tendências e descubra lacunas no seu nicho.' },
-  { title: 'Renda Extra com IA', icon: BriefcaseBusiness, art: 'tiles', description: 'Explore serviços que você pode oferecer e prepare sua primeira proposta comercial.' },
-  { title: 'Tráfego Pago Inteligente', icon: Megaphone, art: 'bars', description: 'Analise campanhas e monte novas ideias de anúncios e criativos para testar.' },
-  { title: 'Seu Funcionário Digital', icon: Workflow, art: 'flow', description: 'Priorize tarefas, estruture rotinas e delegue etapas de pesquisa ao agente.' },
-  { title: 'Vendas pelo WhatsApp', icon: MessageCircle, art: 'chat', description: 'Prepare roteiros para atendimento, objeções e follow-ups.' },
-  { title: 'Negócios Digitais', icon: Layers3, art: 'layers', description: 'Valide ideias e estruture ofertas, infoprodutos e lançamentos.' },
+  { title: 'Organize sua semana', icon: CalendarDays, art: 'growth', description: 'Transforme compromissos e pendências em um plano por dia, com tempo reservado para o que é mais importante.' },
+  { title: 'Compare antes de comprar', icon: Search, art: 'radar', description: 'Diga o que você precisa e peça uma comparação de preço, frete e características que você possa conferir.' },
+  { title: 'Monte um roteiro de viagem', icon: Plane, art: 'signal', description: 'Informe destino, datas e orçamento para montar um roteiro por dia com sugestões de deslocamento.' },
+  { title: 'Faça a lista do mercado', icon: ShoppingBasket, art: 'tiles', description: 'Parta das refeições que você quer fazer e peça uma lista por categoria, considerando o que já tem em casa.' },
+  { title: 'Monte um plano de estudos', icon: BookOpen, art: 'bars', description: 'Passe o conteúdo da prova e os horários disponíveis para organizar blocos de estudo e revisões.' },
+  { title: 'Prepare um checklist', icon: ListChecks, art: 'flow', description: 'Divida uma mudança, uma viagem ou uma tarefa de casa em passos claros, na ordem em que precisa fazer.' },
+  { title: 'Escreva mensagens do dia a dia', icon: MessageCircle, art: 'chat', description: 'Peça ajuda para avisar sobre um atraso, confirmar um compromisso ou escrever um convite no seu tom.' },
+  { title: 'Encontre ideias para o fim de semana', icon: Sparkles, art: 'layers', description: 'Combine o tempo disponível, o orçamento e os gostos de quem vai com você para montar uma lista de opções.' },
 ] as const
 
-export const materials = [
-  { title: 'Muse Lucrativo', cover: 'Muse Lucrativo', label: 'Guia principal', art: 'core', description: 'Siga tutoriais em PDF para transformar objetivos de marketing, negócios e produtividade em tarefas para o Muse.' },
-  { title: '100 Comandos Secretos do Muse', cover: '100 Comandos\nSecretos', label: 'Bônus 01', art: 'signal', description: 'Copie e adapte comandos prontos para começar pela tarefa que você tem hoje.' },
-  { title: 'Máquina de Prospecção', cover: 'Máquina de\nProspecção', label: 'Bônus 02', art: 'radar', description: 'Organize os contatos que valem uma abordagem e prepare mensagens para empresas do seu nicho.' },
-  { title: 'Instagram Growth', cover: 'Instagram\nGrowth', label: 'Bônus 03', art: 'growth', description: 'Preencha seu calendário de conteúdo com um plano de 30 dias para o Instagram.' },
-  { title: '10 Formas de Monetizar o Muse', cover: '10 Formas de\nMonetizar', label: 'Bônus 04', art: 'bars', description: 'Explore dez ideias de serviço e decida quais fazem sentido para suas habilidades.' },
-  { title: 'Biblioteca de Tarefas Inteligentes', cover: 'Tarefas\nInteligentes', label: 'Bônus 05', art: 'flow', description: 'Adapte modelos de pesquisa, planejamento e organização para as tarefas que se repetem.' },
-] as const
+export const guideContents = [
+  'Passo a passo para acessar o Muse e fazer seu primeiro pedido.',
+  'Exemplos de comandos para rotina, compras, viagens e estudos.',
+  'Orientações para adaptar os pedidos e revisar as respostas.',
+]
 
 export const faq = [
-  { question: 'O que é o Muse Lucrativo?', answer: 'É um guia digital independente que ensina a aplicar o agente de IA da Meta à prospecção, ao conteúdo e à organização do trabalho.' },
-  { question: 'Posso começar do zero?', answer: 'Sim. Escolha uma tarefa do seu trabalho, copie um exemplo e siga o guia para adaptar o comando. O material foi pensado para iniciantes, profissionais autônomos e quem toca um pequeno negócio.' },
-  { question: 'Como recebo e acesso o material?', answer: 'A Kiwify libera os materiais após a confirmação do pagamento. Abra os PDFs no seu celular, tablet ou computador e consulte os comandos conforme precisar.' },
-  { question: 'O pagamento é mensal?', answer: 'O guia e os cinco materiais complementares estão inclusos no pagamento único de R$ 27,90.' },
-  { question: 'Preciso pagar para utilizar o Muse?', answer: 'Você paga pelo guia e pelos materiais complementares. A Meta define a disponibilidade, os recursos e eventuais custos do Muse.' },
-  { question: 'Como o Muse pode ajudar na prospecção?', answer: 'O agente pode apoiar a pesquisa de empresas e a preparação de abordagens, conforme os recursos disponíveis na sua conta. Você revisa as sugestões e conduz o contato comercial.' },
+  { question: 'O que eu recebo ao comprar?', answer: 'Você recebe um guia digital em PDF com orientações para começar a usar o Muse e exemplos de comandos para tarefas do dia a dia.' },
+  { question: 'Como eu recebo e leio o guia?', answer: 'A Kiwify libera o acesso ao PDF após a confirmação do pagamento. Você pode consultar o guia no celular, tablet ou computador.' },
+  { question: 'O pagamento é mensal?', answer: `O guia tem pagamento único de ${site.priceLabel}.` },
+  { question: 'Como eu acesso o Muse?', answer: 'Você acessa o Muse pelos canais da Meta, como o aplicativo ou muse.ai. A compra dá acesso ao guia em PDF. A Meta define a disponibilidade dos recursos e eventuais custos do Muse.' },
+  { question: 'Posso começar do zero?', answer: 'Sim. O guia foi pensado para quem está começando. Escolha uma tarefa da sua rotina, use um exemplo de comando e adapte o pedido à sua situação.' },
   { question: 'Como funciona o reembolso?', answer: 'Você tem 7 dias para exercer o direito de arrependimento. Consulte as instruções em Política de Reembolso, no rodapé.' },
 ]
 
 export const demos = [
   {
-    name: 'Prospecção', icon: Search,
-    prompt: 'Pesquise 20 empresas do segmento de estética da minha cidade que possuam presença digital e me ajude a identificar possíveis oportunidades para oferecer meus serviços.',
-    steps: ['Interpretando objetivo', 'Estruturando pesquisa', 'Identificando oportunidades', 'Organizando informações', 'Preparando sugestões de abordagem'],
+    name: 'Rotina', icon: ClipboardList,
+    prompt: 'Organize minha semana usando esta lista de compromissos e tarefas. Escolha três prioridades, agrupe o que posso fazer junto e deixe intervalos livres.',
+    steps: ['Lendo os compromissos', 'Separando tarefas e horários', 'Identificando prioridades', 'Distribuindo as tarefas pelos dias', 'Reservando intervalos'],
+    deliverable: 'Um plano da semana com prioridades, blocos de tempo e intervalos livres.',
   },
   {
-    name: 'Instagram', icon: Camera,
-    prompt: 'Analise meu perfil profissional e sugira um plano de conteúdo para os próximos 30 dias, focado em aumentar as chances de alcance e engajamento.',
-    steps: ['Interpretando objetivo', 'Definindo critérios para avaliar o perfil', 'Mapeando temas de conteúdo', 'Esboçando ideias de Reels', 'Estruturando o calendário editorial'],
+    name: 'Compras', icon: ShoppingCart,
+    prompt: 'Compare estas três opções de fone para usar no transporte. Considere meu orçamento, a duração da bateria e o preço com frete. Mostre as fontes que você consultou.',
+    steps: ['Lendo o orçamento e os critérios', 'Identificando as opções', 'Comparando as características', 'Organizando preço e frete', 'Listando fontes para conferência'],
+    deliverable: 'Uma comparação lado a lado para você conferir os preços e decidir qual opção faz sentido.',
   },
   {
-    name: 'Produtividade', icon: AudioLines,
-    prompt: 'Organize minhas principais tarefas comerciais da semana e me ajude a priorizar as atividades mais importantes.',
-    steps: ['Interpretando objetivo', 'Agrupando tarefas comerciais', 'Definindo critérios de prioridade', 'Distribuindo tarefas pela semana', 'Preparando a rotina de execução'],
+    name: 'Viagens', icon: Plane,
+    prompt: 'Monte um roteiro de dois dias em Curitiba dentro de [orçamento]. Sugira atrações próximas umas das outras, estime o tempo de deslocamento e inclua um plano para chuva.',
+    steps: ['Lendo destino, duração e orçamento', 'Agrupando atrações por região', 'Estimando deslocamentos', 'Organizando o roteiro por dia', 'Preparando uma alternativa para chuva'],
+    deliverable: 'Um roteiro de dois dias com atrações agrupadas, deslocamentos e opções em caso de chuva.',
   },
 ]

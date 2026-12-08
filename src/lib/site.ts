@@ -10,6 +10,8 @@ function httpsUrl(value: string | undefined) {
 
 const siteUrl = httpsUrl(process.env.NEXT_PUBLIC_SITE_URL)
 const checkout = httpsUrl(process.env.NEXT_PUBLIC_CHECKOUT_URL)
+const price = 19.90
+const priceLabel = `R$ ${price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
 
 function validated(value: string | undefined, pattern: RegExp) {
   return value && pattern.test(value) ? value : undefined
@@ -17,13 +19,13 @@ function validated(value: string | undefined, pattern: RegExp) {
 
 export const site = {
   name: 'Muse Lucrativo',
-  slogan: 'Inteligência que trabalha por você.',
-  title: 'Muse Lucrativo — Inteligência que trabalha por você',
-  description: 'Use o guia Muse Lucrativo e 100 comandos prontos para prospectar clientes, planejar seu Instagram e organizar tarefas. Guia e 5 bônus por R$ 27,90.',
+  slogan: 'Seu assistente pessoal de IA.',
+  title: 'Muse Lucrativo — Guia do assistente pessoal de IA',
+  description: `Guia digital em PDF para aprender a usar o Muse como assistente pessoal. Organize sua rotina, compare compras e planeje viagens. Pagamento único de ${priceLabel}.`,
   studentLogin: 'https://dashboard.kiwify.com.br/courses',
   consumerCode: 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49',
-  price: 27.90,
-  priceLabel: 'R$ 27,90',
+  price,
+  priceLabel,
   origin: siteUrl?.origin,
   checkout: checkout?.href,
   support: validated(process.env.NEXT_PUBLIC_SUPPORT_EMAIL, /^[^\s@?&#]+@[^\s@?&#]+\.[^\s@?&#]+$/),
@@ -38,12 +40,11 @@ export const site = {
     gtm: validated(process.env.NEXT_PUBLIC_GTM_ID, /^GTM-[A-Z0-9]+$/),
   },
   hero: {
-    headline: 'Transforme o Muse',
-    leadIn: 'em seu',
-    accent: 'funcionário digital',
-    description: 'Use 100 comandos prontos para preparar abordagens de venda, planejar seu Instagram e tirar tarefas do papel com o agente de IA da Meta.',
+    headline: 'Use o Muse como',
+    accent: 'seu assistente pessoal.',
+    description: 'Aprenda a organizar sua semana, comparar compras e planejar viagens com a IA da Meta. O guia digital em PDF traz um passo a passo e exemplos de comandos para usar no dia a dia.',
   },
-  disclaimer: 'Muse Lucrativo é um produto educacional independente e não possui vínculo, associação, patrocínio ou endosso oficial da Meta Platforms, Inc. Os resultados individuais podem variar. Não garantimos ganhos financeiros, crescimento de seguidores ou resultados comerciais específicos.',
+  disclaimer: 'Muse Lucrativo é um produto educacional independente e não possui vínculo, associação, patrocínio ou endosso oficial da Meta Platforms, Inc.',
 }
 
 export const isLaunchReady = Boolean(

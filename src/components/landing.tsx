@@ -1,14 +1,11 @@
-import {
-  Check, CirclePlay, Layers3, LockKeyhole, MessageCircleMore, Rocket,
-  ShieldCheck, Smartphone, Sparkles, Zap,
-} from 'lucide-react'
+import { CalendarDays, Check, CirclePlay, Layers3, ShieldCheck, ShoppingBasket, Sparkles } from 'lucide-react'
 import Image from 'next/image'
 import Link from 'next/link'
-import { basic, faq, materials, pillars, strategic, strategies } from '@/lib/content'
+import { faq, guideContents, pillars, planningTasks, routineTasks, strategies } from '@/lib/content'
 import { site, trackingEnabled } from '@/lib/site'
 import { CheckoutButton, FAQItem } from './client-controls'
 import { MascotHero } from './mascot-hero'
-import { Brand, Cover, Diagram, MuseMark, ProductMockup } from './visuals'
+import { Brand, Diagram, MuseMark, ProductMockup } from './visuals'
 
 function MascotAccent() {
   return (
@@ -28,16 +25,16 @@ export function Hero() {
       <div className="shell hero-layout">
         <MascotHero />
         <div className="hero-copy">
-          <p className="eyebrow hero-eyebrow"><Sparkles aria-hidden="true" /> Guia prático + 5 bônus</p>
-          <h1 id="hero-title">{site.hero.headline}<br className="hero-title-break" /> {site.hero.leadIn} <em>{site.hero.accent}</em></h1>
+          <p className="eyebrow hero-eyebrow"><Sparkles aria-hidden="true" /> Guia digital em PDF</p>
+          <h1 id="hero-title">{site.hero.headline}<br className="hero-title-break" /> <em>{site.hero.accent}</em></h1>
           <svg className="hero-underline" viewBox="0 0 245 31" fill="none" aria-hidden="true">
             <defs><linearGradient id="hero-underline-color"><stop stopColor="#b4a4fb" /><stop offset=".35" stopColor="#e9e3f9" /><stop offset="1" stopColor="#9ac3ff" /></linearGradient></defs>
             <path d="M6 25C72 1 166 1 239 14" stroke="url(#hero-underline-color)" strokeWidth="10" strokeLinecap="round" />
           </svg>
           <p className="hero-description">{site.hero.description}</p>
-          <p className="hero-price"><strong>{site.priceLabel}</strong><span>Pagamento único · Acesso digital</span></p>
+          <p className="hero-price"><strong>{site.priceLabel}</strong><span>Pagamento único · Guia em PDF</span></p>
           <div className="hero-actions">
-            <CheckoutButton placement="hero">QUERO O PACOTE</CheckoutButton>
+            <CheckoutButton placement="hero">QUERO MEU GUIA</CheckoutButton>
             <a href="#demonstracao" className="button button-secondary"><CirclePlay aria-hidden="true" /> VER NA PRÁTICA</a>
           </div>
         </div>
@@ -51,19 +48,19 @@ export function Opportunity() {
     <section className="opportunity-band" id="metodo" aria-labelledby="method-heading">
       <div className="shell section opportunity">
         <div className="section-heading">
-          <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> Oportunidade</p>
-          <h2 id="method-heading">Dê ao Muse uma tarefa <em>que faça seu negócio avançar.</em></h2>
-          <p>O contato esfria enquanto você pesquisa. O post de amanhã ainda está sem pauta. Com o Muse Lucrativo, você parte de um comando pronto para preparar a próxima abordagem ou montar seu calendário de conteúdo.</p>
+          <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> Muse no seu dia a dia</p>
+          <h2 id="method-heading">Deixe mais espaço <em>na sua rotina.</em></h2>
+          <p>Tem uma semana cheia? Passe seus compromissos ao Muse e peça um plano. Está organizando uma viagem ou fazendo a lista do mercado? Diga o que você precisa e peça ao agente que reúna as opções para você decidir.</p>
         </div>
         <div className="comparison">
           <MascotAccent />
           <div className="compare-card">
-            <h3><span className="compare-icon"><MessageCircleMore aria-hidden="true" /></span> Uso básico</h3>
-            <ul>{basic.map((item) => <li key={item}><span><Check size={13} aria-hidden="true" /></span>{item}</li>)}</ul>
+            <h3><span className="compare-icon"><CalendarDays aria-hidden="true" /></span> Rotina pessoal</h3>
+            <ul>{routineTasks.map((item) => <li key={item}><span><Check size={13} aria-hidden="true" /></span>{item}</li>)}</ul>
           </div>
           <div className="compare-card preferred">
-            <h3><span className="compare-icon"><Rocket aria-hidden="true" /></span> Uso estratégico</h3>
-            <ul>{strategic.map((item) => <li key={item}><span><Check size={13} aria-hidden="true" /></span>{item}</li>)}</ul>
+            <h3><span className="compare-icon"><ShoppingBasket aria-hidden="true" /></span> Compras e planos</h3>
+            <ul>{planningTasks.map((item) => <li key={item}><span><Check size={13} aria-hidden="true" /></span>{item}</li>)}</ul>
           </div>
         </div>
       </div>
@@ -76,9 +73,8 @@ export function ThreePillars() {
     <section className="pillars-band" aria-labelledby="pillars-heading">
       <div className="section shell pillars">
         <div className="section-heading centered">
-          <p className="eyebrow"><Layers3 size={17} aria-hidden="true" /> Os 3 pilares</p>
-          <h2 id="pillars-heading">Crescer, vender <em>e ganhar tempo.</em></h2>
-          <p>Escolha o objetivo mais urgente para seu negócio e comece por ele.</p>
+          <p className="eyebrow"><Layers3 size={17} aria-hidden="true" /> Aplicações práticas</p>
+          <h2 id="pillars-heading">Onde o Muse pode ajudar <em>no seu dia a dia.</em></h2>
         </div>
         <div className="pillar-grid">
           {pillars.map(({ verb, art, description }) => (
@@ -99,8 +95,8 @@ export function StrategiesBentoGrid() {
   return (
     <section className="section shell strategies" aria-labelledby="strategies-heading">
       <div className="section-heading centered">
-        <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> 8 estratégias práticas</p>
-        <h2 id="strategies-heading">O que você pode <em>colocar em prática.</em></h2>
+        <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> Exemplos de uso</p>
+        <h2 id="strategies-heading">Oito pedidos para <em>experimentar com o Muse.</em></h2>
       </div>
       <div className="bento-grid">
         {strategies.map(({ title, icon: Icon, art, description }) => (
@@ -120,52 +116,26 @@ export function StrategiesBentoGrid() {
   )
 }
 
-export function BonusShowcase() {
-  return (
-    <section className="section shell materials" id="materiais" aria-labelledby="materials-heading">
-      <div className="section-heading centered" data-reveal>
-        <p className="eyebrow">O que você recebe</p>
-        <h2 id="materials-heading">Um guia e cinco bônus <em>para usar no trabalho.</em></h2>
-      </div>
-      <div className="material-grid">
-        {materials.map((material) => (
-          <article className={`material-card glass art-${material.art}`} key={material.title} data-reveal>
-            <div className="material-preview"><Cover material={material} /></div>
-            <div className="material-copy">
-              <p className="mono">{material.label}</p>
-              <h3>{material.title}</h3><p>{material.description}</p>
-            </div>
-          </article>
-        ))}
-      </div>
-    </section>
-  )
-}
-
 export function Pricing() {
   return (
     <section className="section offer-section" id="oferta" aria-labelledby="offer-heading">
       <div className="shell offer-frame">
-        <div className="offer-heading">
-          <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> Pacote completo</p>
-          <h2 id="offer-heading">Seu primeiro plano de ação <em>com o Muse.</em></h2>
-          <p>Comece por um cliente, uma pauta ou uma tarefa. O guia e os bônus dão os comandos e os modelos para você aplicar hoje.</p>
+        <div className="offer-heading" id="materiais">
+          <p className="eyebrow"><Sparkles size={17} aria-hidden="true" /> O que você recebe</p>
+          <h2 id="offer-heading">Um guia digital <em>em PDF.</em></h2>
+          <p>O Muse Lucrativo ensina a usar o agente da Meta como assistente pessoal. Após a confirmação do pagamento, acesse o PDF para consultar no celular, tablet ou computador.</p>
         </div>
         <div className="pricing-card" id="comprar" tabIndex={-1}>
           <div className="price-buy">
             <p className="price-value">{site.priceLabel}</p>
-            <p className="price-details">Pagamento único. Guia + 5 bônus.</p>
-            <CheckoutButton placement="oferta">QUERO O PACOTE COMPLETO</CheckoutButton>
+            <p className="price-details">Pagamento único pelo guia.</p>
+            <CheckoutButton placement="oferta">QUERO MEU GUIA EM PDF</CheckoutButton>
             {!site.checkout && <p className="checkout-pending" id="checkout-pendente" tabIndex={-1}>Checkout Kiwify pendente de configuração. A compra ainda está indisponível.</p>}
           </div>
-          <ul className="price-items" aria-label="Materiais inclusos">
-            {materials.map(({ title, art }) => <li key={title}><Check size={15} aria-hidden="true" />{art === 'core' ? 'Guia completo Muse Lucrativo' : title}</li>)}
-          </ul>
-          <ul className="price-trust">
-            <li><LockKeyhole aria-hidden="true" /> Checkout Kiwify</li>
-            <li><Smartphone aria-hidden="true" /> Produto 100% digital</li>
-            <li><Zap aria-hidden="true" /> Acesso após aprovação</li>
-          </ul>
+          <div className="price-items">
+            <h3>Dentro do guia</h3>
+            <ul>{guideContents.map((item) => <li key={item}><Check size={15} aria-hidden="true" />{item}</li>)}</ul>
+          </div>
           <Link href="/reembolso" className="price-guarantee"><ShieldCheck aria-hidden="true" /> 7 dias para solicitar reembolso</Link>
         </div>
         <ProductMockup />
@@ -195,9 +165,9 @@ export function FinalCTA() {
         <div className="final-aurora" aria-hidden="true" />
         <div className="final-content" data-reveal>
           <span className="final-mark"><MuseMark /></span>
-          <h2 id="final-heading">Comece pela tarefa que você vem adiando.</h2>
-          <p>Leve o guia e os cinco bônus por {site.priceLabel} em pagamento único.</p>
-          <CheckoutButton placement="final">QUERO COMEÇAR AGORA</CheckoutButton>
+          <h2 id="final-heading">Comece com uma tarefa do seu dia.</h2>
+          <p>Leve o guia em PDF por {site.priceLabel}. Escolha uma tarefa da sua rotina, adapte um dos exemplos e faça seu primeiro pedido ao Muse.</p>
+          <CheckoutButton placement="final">QUERO MEU GUIA</CheckoutButton>
         </div>
       </div>
     </section>

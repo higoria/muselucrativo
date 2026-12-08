@@ -1,4 +1,4 @@
-import { materials } from '@/lib/content'
+import { CalendarDays, Check } from 'lucide-react'
 import { site } from '@/lib/site'
 
 export function MuseMark({ className }: { className?: string }) {
@@ -26,13 +26,11 @@ const graphics = {
   bars: <><path d="M18 70h140M18 50h140M18 30h140M18 10h140" className="art-grid" /><rect x="28" y="48" width="17" height="22" rx="2" className="art-fill" /><rect x="54" y="37" width="17" height="33" rx="2" className="art-fill" /><rect x="80" y="43" width="17" height="27" rx="2" className="art-fill" /><rect x="106" y="23" width="17" height="47" rx="2" className="art-fill" /><rect x="132" y="12" width="17" height="58" rx="2" className="art-fill" /></>,
   chat: <><path d="M29 13h88v23H47l-9 8v-8h-9Z" /><path d="M62 44h84v22h-9v8l-9-8H62Z" className="art-fill" /><path d="M41 24h52m-19 31h55" className="art-line" /></>,
   layers: <><path d="m88 7 50 22-50 22-50-22Z" className="art-fill" /><path d="m38 41 50 22 50-22M38 53l50 22 50-22" /><path d="m88 19 21 10-21 10-21-10Z" className="art-line" /></>,
-  core: null,
 }
 
 export type Artwork = keyof typeof graphics
 
 export function Diagram({ variant }: { variant: Artwork }) {
-  if (variant === 'core') return <span className="cover-core" aria-hidden="true" />
   return (
     <svg className={`diagram diagram-${variant}`} viewBox="0 0 176 80" fill="none" aria-hidden="true">
       {graphics[variant]}
@@ -40,31 +38,28 @@ export function Diagram({ variant }: { variant: Artwork }) {
   )
 }
 
-export function Cover({ material }: { material: (typeof materials)[number] }) {
-  const isGuide = material.art === 'core'
-  return (
-    <div className={`cover cover-${material.art}`} aria-hidden="true">
-      <Diagram variant={material.art} />
-      {isGuide ? <>
-        <strong className="cover-wordmark"><span>Muse</span> Lucrativo</strong>
-        <small>{site.slogan}</small>
-      </> : <>
-        <span className="cover-brand">{material.label}</span>
-        <strong>{material.cover}</strong>
-      </>}
-    </div>
-  )
-}
-
 export function ProductMockup() {
   return (
     <figure className="product-mockup" aria-hidden="true">
       <div className="mock-orbit" />
-      {materials.map((material) => (
-        <div className={`mock-book mock-book-${material.art}`} key={material.title}>
-          <Cover material={material} />
+      <div className="mock-book">
+        <div className="cover">
+          <span className="cover-format">Guia em PDF</span>
+          <strong className="cover-wordmark"><span>Muse</span> Lucrativo</strong>
+          <small>{site.slogan}</small>
+          <span className="cover-mascot" />
         </div>
-      ))}
+      </div>
+      <div className="mock-preview">
+        <span className="mock-preview-label"><CalendarDays /> Exemplo de comando</span>
+        <strong>Planeje minha semana</strong>
+        <p>Organize meus compromissos e estas pendências em um plano por dia.</p>
+        <ul>
+          <li><Check /> Separar os horários fixos</li>
+          <li><Check /> Definir três prioridades</li>
+          <li><Check /> Reservar tempo livre</li>
+        </ul>
+      </div>
     </figure>
   )
 }
