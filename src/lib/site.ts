@@ -9,7 +9,7 @@ function httpsUrl(value: string | undefined) {
 }
 
 const siteUrl = httpsUrl(process.env.NEXT_PUBLIC_SITE_URL)
-const checkout = httpsUrl(process.env.NEXT_PUBLIC_CHECKOUT_URL)
+const checkout = httpsUrl(process.env.NEXT_PUBLIC_CHECKOUT_URL ?? 'https://pay.cakto.com.br/3aqurc8_1433974')
 const price = 19.90
 const priceLabel = `R$ ${price.toLocaleString('pt-BR', { minimumFractionDigits: 2 })}`
 
@@ -22,7 +22,7 @@ export const site = {
   slogan: 'Seu assistente pessoal de IA.',
   title: 'Muse Lucrativo — Guia do assistente pessoal de IA',
   description: `Guia digital em PDF para aprender a usar o Muse como assistente pessoal. Organize sua rotina, compare compras e planeje viagens. Pagamento único de ${priceLabel}.`,
-  studentLogin: 'https://dashboard.kiwify.com.br/courses',
+  studentLogin: 'https://aluno.cakto.com.br/auth/login',
   consumerCode: 'https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49',
   price,
   priceLabel,
@@ -35,7 +35,7 @@ export const site = {
     address: process.env.NEXT_PUBLIC_SELLER_ADDRESS?.trim(),
   },
   tracking: {
-    pixel: validated(process.env.NEXT_PUBLIC_META_PIXEL_ID, /^\d+$/),
+    pixel: validated(process.env.NEXT_PUBLIC_META_PIXEL_ID ?? '1173904258906101', /^\d+$/),
     ga: validated(process.env.NEXT_PUBLIC_GA4_ID, /^G-[A-Z0-9]+$/),
     gtm: validated(process.env.NEXT_PUBLIC_GTM_ID, /^GTM-[A-Z0-9]+$/),
   },

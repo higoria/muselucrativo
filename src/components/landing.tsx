@@ -130,7 +130,7 @@ export function Pricing() {
             <p className="price-value">{site.priceLabel}</p>
             <p className="price-details">Pagamento único pelo guia.</p>
             <CheckoutButton placement="oferta">QUERO MEU GUIA EM PDF</CheckoutButton>
-            {!site.checkout && <p className="checkout-pending" id="checkout-pendente" tabIndex={-1}>Checkout Kiwify pendente de configuração. A compra ainda está indisponível.</p>}
+            {!site.checkout && <p className="checkout-pending" id="checkout-pendente" tabIndex={-1}>Checkout indisponível no momento.</p>}
           </div>
           <div className="price-items">
             <h3>Dentro do guia</h3>

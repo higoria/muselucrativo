@@ -41,7 +41,7 @@ function Contact() {
 function Privacy() {
   return <>
     <section><h2>Compra e atendimento</h2>
-      <p>A compra é processada pela Kiwify. Os dados necessários para pagamento e entrega são informados no checkout. Se você entrar em contato com o suporte, os dados da mensagem serão usados para atender à solicitação.</p>
+      <p>A compra é processada pela Cakto. Os dados necessários para pagamento e entrega são informados no checkout. Se você entrar em contato com o suporte, os dados da mensagem serão usados para atender à solicitação.</p>
     </section>
     <section><h2>Medição e atribuição</h2>
       <p>O site pode repassar ao checkout parâmetros UTM presentes no link da campanha. Ao autorizar a medição opcional, ferramentas configuradas do Google ou da Meta podem usar cookies e registrar visitas, visualizações da oferta, cliques e interações para medir campanhas e o uso da página.</p>
@@ -54,7 +54,7 @@ function Privacy() {
 
 function Terms() {
   return <>
-    <section><h2>O que é oferecido</h2><p>O Muse Lucrativo é um guia digital em PDF sobre como usar o Muse como assistente pessoal. O pagamento é único, no valor de {site.priceLabel}. A Kiwify libera o acesso ao guia depois da confirmação do pagamento.</p></section>
+    <section><h2>O que é oferecido</h2><p>O Muse Lucrativo é um guia digital em PDF sobre como usar o Muse como assistente pessoal. O pagamento é único, no valor de {site.priceLabel}. O acesso ao guia é liberado após a confirmação do pagamento.</p></section>
     <section><h2>Independência e disponibilidade do Muse</h2><p>{site.disclaimer} A Meta define a disponibilidade, os recursos do Muse e as condições de uso do agente.</p></section>
     <section><h2>Cancelamento e suporte</h2><p>Consulte a <Link href="/reembolso">Política de Reembolso</Link> para conhecer o prazo e o procedimento aplicável.</p><Contact /></section>
   </>

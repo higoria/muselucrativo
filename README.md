@@ -14,7 +14,7 @@ npm run dev
 
 Abra http://localhost:3000. A demonstração usa cenários ilustrativos e funciona sem chamar o Muse.
 
-O botão **Entrar** abre a área de alunos da Kiwify. O acesso ao Muse Lucrativo depende do vínculo da compra com o conteúdo na plataforma. [Acesso do aluno à Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-acessar-o-produto-digital-que-comprei-18l0rrc/)
+O botão **Entrar** abre a área do aluno da Cakto. O comprador usa o e-mail informado no checkout para consultar as instruções de acesso. [Como acessar um produto comprado na Cakto](https://ajuda.cakto.com.br/pt-br/articles/49-como-acessar-o-produto-que-comprei)
 
 ```powershell
 npm run lint
@@ -30,21 +30,21 @@ Conecte o repositório a um host com suporte a Next.js e configure as variáveis
 | Variável | Valor esperado |
 | --- | --- |
 | `NEXT_PUBLIC_SITE_URL` | URL HTTPS do domínio público, usada em canonical, Open Graph, robots e sitemap |
-| `NEXT_PUBLIC_CHECKOUT_URL` | URL HTTPS do checkout real da oferta de R$ 19,90 na Kiwify |
+| `NEXT_PUBLIC_CHECKOUT_URL` | URL HTTPS da oferta de R$ 19,90. O padrão é `https://pay.cakto.com.br/3aqurc8_1433974` |
 | `NEXT_PUBLIC_SUPPORT_EMAIL` | E-mail oficial de atendimento |
 | `NEXT_PUBLIC_SELLER_NAME` | Nome do responsável comercial |
 | `NEXT_PUBLIC_SELLER_DOCUMENT` | Identificação comercial pública aplicável |
 | `NEXT_PUBLIC_SELLER_ADDRESS` | Endereço comercial público aplicável |
-| `NEXT_PUBLIC_META_PIXEL_ID` | ID opcional do Pixel da Meta, apenas números |
+| `NEXT_PUBLIC_META_PIXEL_ID` | ID do Pixel da Meta. O padrão é `1173904258906101`. Use um valor vazio para desativar o Pixel direto |
 | `NEXT_PUBLIC_GA4_ID` | ID opcional da propriedade GA4, no formato G-… |
 | `NEXT_PUBLIC_GTM_ID` | ID opcional do contêiner GTM, no formato GTM-… |
 
 Sem checkout, os CTAs exibem a pendência na oferta. A página pede que os mecanismos de busca não indexem a prévia enquanto faltarem endereço, identificação comercial, domínio, suporte ou checkout. Revise as páginas de privacidade, termos e reembolso com os procedimentos efetivamente adotados pelo responsável comercial e teste o checkout após preencher a configuração.
 
-## Kiwify
+## Cakto
 
-1. Cadastre **Muse Lucrativo** como produto digital de pagamento único por **R$ 19,90**. Vincule a entrega do guia em PDF sobre o uso pessoal do Muse, configure o contato de atendimento e cadastre a URL desta landing page no produto. Copie o link da oferta para `NEXT_PUBLIC_CHECKOUT_URL`.
-2. A página encaminha `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` da visita no momento da compra. Os demais parâmetros já existentes no checkout são preservados. [Parâmetros aceitos pela Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-passar-parametros-de-rastreamento-na-url-do-checkout-src-utm-tags-entre-outros-1spiptc/)
+1. Vincule o guia em PDF à entrega do produto na Cakto e configure o contato de atendimento. Se o link da oferta mudar, defina o novo endereço em `NEXT_PUBLIC_CHECKOUT_URL` antes do build.
+2. A página encaminha `utm_source`, `utm_medium`, `utm_campaign`, `utm_content` e `utm_term` da visita no momento da compra. Os demais parâmetros já existentes no checkout são preservados. [Parâmetros aceitos pela Cakto](https://ajuda.cakto.com.br/pt-br/articles/54-como-usar-utm-e-src-no-link-do-checkout)
 
 ## Medição e conversões
 
@@ -62,8 +62,8 @@ Use contêiner GTM **ou** configuração direta de GA4 e Pixel. Com `NEXT_PUBLIC
 | `muse_offer_view` | `offer_view` | Evento personalizado |
 | `muse_faq_open` | `faq_open` | Evento personalizado |
 
-A landing mede a intenção de iniciar o checkout quando o link estiver configurado. Se a Kiwify já enviar `InitiateCheckout` ao mesmo Pixel, use apenas um deles na configuração de produção. Vincule `Purchase` à confirmação de pagamento da Kiwify ou de uma integração autorizada. Em uma integração própria, valide o estado do pedido no servidor e use o ID do pedido na deduplicação. [Pixel da Meta na Kiwify](https://ajuda.kiwify.com.br/pt-br/article/como-configurar-o-pixel-do-facebook-1rb2xtr/)
+A landing mede a intenção de iniciar o checkout quando o link estiver configurado. Se a Cakto já enviar `InitiateCheckout` ao mesmo Pixel, use apenas um deles na configuração de produção. Vincule `Purchase` à confirmação de pagamento da Cakto ou de uma integração autorizada. Em uma integração própria, valide o estado do pedido no servidor e use o ID do pedido na deduplicação. [Pixel da Meta na Cakto](https://ajuda.cakto.com.br/pt-br/articles/56-como-configurar-o-pixel-do-facebook-na-cakto)
 
-A oferta e a identificação comercial ficam em `src/lib/site.ts`. Os tópicos do guia, o FAQ e os exemplos de comandos ficam em `src/lib/content.ts`. A capa e a prévia são ilustrativas. O responsável pela oferta fornece o PDF e configura a entrega na Kiwify.
+A oferta e a identificação comercial ficam em `src/lib/site.ts`. Os tópicos do guia, o FAQ e os exemplos de comandos ficam em `src/lib/content.ts`. A capa e a prévia são ilustrativas.
 
 O contexto do lançamento usa o [anúncio da Meta de 3 de dezembro de 2026](https://about.fb.com/br/news/2026/12/muse-chega-ao-brasil-conectado-as-marcas-que-fazem-parte-do-dia-a-dia-dos-brasileiros/). O prazo legal é descrito com base no [art. 49 do Código de Defesa do Consumidor](https://www.planalto.gov.br/ccivil_03/leis/l8078compilado.htm#art49).

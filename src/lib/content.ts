@@ -43,7 +43,7 @@ export const guideContents = [
 
 export const faq = [
   { question: 'O que eu recebo ao comprar?', answer: 'Você recebe um guia digital em PDF com orientações para começar a usar o Muse e exemplos de comandos para tarefas do dia a dia.' },
-  { question: 'Como eu recebo e leio o guia?', answer: 'A Kiwify libera o acesso ao PDF após a confirmação do pagamento. Você pode consultar o guia no celular, tablet ou computador.' },
+  { question: 'Como eu recebo e leio o guia?', answer: 'Após a aprovação do pagamento, confira as instruções de acesso no e-mail usado na compra. Você pode consultar o PDF no celular, tablet ou computador.' },
   { question: 'O pagamento é mensal?', answer: `O guia tem pagamento único de ${site.priceLabel}.` },
   { question: 'Como eu acesso o Muse?', answer: 'Você acessa o Muse pelos canais da Meta, como o aplicativo ou muse.ai. A compra dá acesso ao guia em PDF. A Meta define a disponibilidade dos recursos e eventuais custos do Muse.' },
   { question: 'Posso começar do zero?', answer: 'Sim. O guia foi pensado para quem está começando. Escolha uma tarefa da sua rotina, use um exemplo de comando e adapte o pedido à sua situação.' },

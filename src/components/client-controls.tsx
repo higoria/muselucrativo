@@ -55,7 +55,7 @@ export function Header() {
           <a href={site.studentLogin} className="mobile-student-link">Entrar na área do aluno</a>
         </nav>
         <div className="header-actions">
-          <a href={site.studentLogin} className="button button-outline student-link" aria-label="Entrar na área do aluno da Kiwify">Entrar</a>
+          <a href={site.studentLogin} className="button button-outline student-link" aria-label="Entrar na área do aluno da Cakto">Entrar</a>
           <CheckoutButton placement="header" className="header-cta" showIcon={false}>Quero meu guia</CheckoutButton>
         </div>
         <button ref={trigger} className="menu-toggle" type="button" aria-expanded={open} aria-controls="main-menu" aria-label={open ? 'Fechar menu' : 'Abrir menu'} onClick={() => setOpen(!open)}>
